@@ -40,3 +40,6 @@ supabase/.temp/
 # Generated schema bundle (source of truth is supabase/migrations)
 supabase/apply_all.generated.sql
 supabase/incremental.generated.sql
+
+.vercel
+.env*
