@@ -30,10 +30,12 @@ Legend: `[x]` done and verified, `[ ]` pending.
 - [x] Secure onboarding: organization RPC + first website + first chatbot
 - [x] Protected dashboard routes (verified: `/dashboard` redirects to `/login` without a session)
 - [x] RLS + cross-tenant isolation tests (PGlite harness, 12 tests passing)
-- [ ] Local Supabase project and CLI configuration
-- [ ] Runtime verification of auth flows against a running Supabase instance
-- [ ] Database types generated into `packages/database/types` (requires a live database)
-- Gate: Supabase CLI + Docker (local stack) or a Supabase project URL/keys
+- [x] Live Supabase verification: auth trigger, password sign-in, onboarding RPC, default plan,
+      RLS isolation between two organizations, clean teardown
+- [ ] Browser-level end-to-end test of the auth forms
+- [ ] Local Supabase project and CLI configuration (optional when using a cloud project)
+- [ ] Database types generated into `packages/database/types` (requires the database connection string)
+- Gate: database connection string (`SUPABASE_DB_URL`) for CLI-driven migrations and type generation
 
 Verification note: the schema was applied to PGlite with Supabase auth shims. Only the pgvector
 column type/index and the storage bucket policies are simulated; all relational, trigger and RLS

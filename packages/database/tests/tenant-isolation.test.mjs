@@ -525,6 +525,39 @@ test("an organization always keeps at least one owner", async () => {
   }
 });
 
+test("deleting an organization cascades all tenant data", async () => {
+  const db = await createTestDatabase();
+  try {
+    const a = await createTenant(db, {
+      slug: "alpha",
+      domain: "alpha.example",
+      email: "a@alpha.test",
+    });
+    await db.query("delete from organizations where id = $1", [a.orgId]);
+
+    const tables = [
+      "organization_members",
+      "websites",
+      "chatbots",
+      "knowledge_sources",
+      "knowledge_documents",
+      "knowledge_chunks",
+      "conversations",
+      "messages",
+      "usage_logs",
+      "subscriptions",
+    ];
+    for (const table of tables) {
+      const { rows } = await db.query(`select id from ${table} where organization_id = $1`, [
+        a.orgId,
+      ]);
+      assert.equal(rows.length, 0, `${table} rows survived organization deletion`);
+    }
+  } finally {
+    await db.close();
+  }
+});
+
 test("database constraints enforce tenant integrity", async () => {
   const db = await createTestDatabase();
   try {

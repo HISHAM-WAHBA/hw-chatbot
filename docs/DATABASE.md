@@ -1,8 +1,8 @@
 # Database Design
 
 Status: Phase 2 schema implemented in `supabase/migrations/` and verified by the PGlite test suite
-(`pnpm --filter @hw/database test`). Applying it to a real Supabase instance is pending the
-Supabase CLI + Docker gate.
+(`pnpm --filter @hw/database test`), then applied to a live Supabase project where auth, onboarding
+and RLS isolation were verified end-to-end. pgvector search itself is exercised in Phase 4.
 
 This document is the contract that the migrations satisfy.
 

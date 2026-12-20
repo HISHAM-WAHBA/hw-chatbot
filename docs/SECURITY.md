@@ -170,3 +170,19 @@ redacted.
 - Protected routes fail closed: `/dashboard` returns `307` to `/login` without a session.
 - Auth forms validate with shared Zod schemas; password reset responses never reveal whether an
   account exists.
+
+### Live Supabase verification (Phase 2)
+
+Run against the project's cloud instance with temporary users, then cleaned up:
+
+- service role reads subscription plans (`starter`, `professional`, `business`);
+- creating an auth user fires the profile trigger;
+- password sign-in works for two independent users;
+- the onboarding RPC created two organizations and assigned the Starter subscription;
+- an owner created a website and chatbot through RLS-protected writes;
+- cross-tenant read, update and insert were denied;
+- `anon` saw zero tenant rows;
+- deleting the organizations cascaded all tenant rows and the test users were removed.
+
+The Next.js production server was also started with the real keys: `/login` and `/register`
+returned `200`, and `/dashboard` returned `307` to `/login?next=/dashboard`.

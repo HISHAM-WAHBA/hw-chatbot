@@ -3,8 +3,9 @@
 Multi-tenant AI chatbot platform for businesses. Create AI support assistants trained on your own
 website content, documents and FAQs, then embed them on any website with one script tag.
 
-> Status: Phase 2 in progress - database schema, RLS and authentication foundation are implemented.
-> See [`docs/ROADMAP.md`](docs/ROADMAP.md).
+> Status: Phase 2 complete (pending browser-level auth test and generated database types) - the
+> multi-tenant schema, RLS and authentication are verified against a live Supabase project. See
+> [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Product overview
 
@@ -76,7 +77,9 @@ OpenAI configuration - see the section below.
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local` when a phase requires it. Never commit real values.
+Create `apps/web/.env.local` (Next.js reads env files from the app directory) by copying the
+template at the repository root: `Copy-Item .env.example apps/web/.env.local` on PowerShell. Never
+commit real values.
 
 | Variable                        | Scope  | Purpose                                       |
 | ------------------------------- | ------ | --------------------------------------------- |
@@ -96,12 +99,14 @@ Copy `.env.example` to `.env.local` when a phase requires it. Never commit real 
 
 ## Database setup
 
-Phase 2 introduces the Supabase schema. Once it lands:
+The schema lives in `supabase/migrations/` (Phase 2). With a database connection string:
 
 ```bash
-supabase start                 # local Supabase stack
-supabase db reset              # apply all migrations + seed
+supabase db push --db-url "postgresql://..."
 ```
+
+Without one (for example, no Docker and no DB password), the combined SQL can be run once in the
+Supabase SQL Editor: generate it from the migrations in filename order, then append `seed.sql`.
 
 All schema changes must be committed as SQL migrations in `supabase/migrations/`. Row Level
 Security is mandatory on exposed tables - see [`docs/SECURITY.md`](docs/SECURITY.md).
