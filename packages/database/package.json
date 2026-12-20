@@ -9,9 +9,15 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/tenant-isolation.test.mjs"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1"
   }
 }

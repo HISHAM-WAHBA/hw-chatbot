@@ -1,7 +1,10 @@
 # Database Design
 
-Status: design documented; SQL schema and migrations are delivered in Phase 2. This document is the
-contract that migrations must satisfy.
+Status: Phase 2 schema implemented in `supabase/migrations/` and verified by the PGlite test suite
+(`pnpm --filter @hw/database test`). Applying it to a real Supabase instance is pending the
+Supabase CLI + Docker gate.
+
+This document is the contract that the migrations satisfy.
 
 ## 1. Principles
 
@@ -140,10 +143,12 @@ Baseline indexes (completed in migrations):
 5. Storage buckets for knowledge files are private; access is via signed URLs after authorization.
 6. Vector similarity search is tenant-filtered before ordering.
 
-## 10. Open questions for Phase 2
+## 10. Open questions
 
-- Whether platform admins are stored in `profiles.platform_role` or a dedicated table (leaning:
-  dedicated `platform_admins` table for a smaller blast radius).
-- Exact retention policy for conversations and usage logs.
-- Whether conversations need a public session token separate from their UUID.
-- Chunk dimension and index parameters - decided after the embedding model is configured.
+- Retention policy for conversations and usage logs (product decision, Phase 9).
+- Whether conversations need a signed public session token in addition to `visitor_ref`.
+- HNSW parameters (`m`, `ef_construction`) are tuned once real traffic exists.
+
+Resolved: platform admins use a dedicated `platform_admins` table (ADR-016); the embedding
+dimension is pinned to 1536 in the migration and must match `OPENAI_EMBEDDING_DIMENSIONS`; the widget
+identifier is per chatbot (ADR-012).

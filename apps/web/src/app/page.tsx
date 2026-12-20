@@ -105,13 +105,13 @@ export default function HomePage() {
           </nav>
           <div className="flex items-center gap-3">
             <Link
-              href="#install"
+              href="/login"
               className="hidden text-sm text-muted transition-colors hover:text-foreground sm:block"
             >
               Sign in
             </Link>
             <Link
-              href="#install"
+              href="/register"
               className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-medium text-brand-foreground transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               Get started
@@ -141,7 +141,7 @@ export default function HomePage() {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
-                  href="#install"
+                  href="/register"
                   className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand px-5 text-sm font-medium text-brand-foreground shadow-lg shadow-brand/25 transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   Start building
@@ -277,7 +277,7 @@ export default function HomePage() {
               </p>
               <div className="mt-8 flex justify-center">
                 <Link
-                  href="#install"
+                  href="/register"
                   className="inline-flex h-11 items-center gap-2 rounded-xl bg-brand px-6 text-sm font-medium text-brand-foreground shadow-lg shadow-brand/25 transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   Get started

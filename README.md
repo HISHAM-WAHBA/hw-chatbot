@@ -3,8 +3,8 @@
 Multi-tenant AI chatbot platform for businesses. Create AI support assistants trained on your own
 website content, documents and FAQs, then embed them on any website with one script tag.
 
-> Status: Phase 1 foundation complete. The platform is under active construction - see
-> [`docs/ROADMAP.md`](docs/ROADMAP.md).
+> Status: Phase 2 in progress - database schema, RLS and authentication foundation are implemented.
+> See [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Product overview
 
@@ -123,9 +123,19 @@ status, version and timestamp.
 
 ## Testing
 
-A test suite is not set up yet. The strategy (unit, API integration, RLS/tenant isolation, RAG,
-widget, usage-limit tests) is defined in [`docs/ROADMAP.md`](docs/ROADMAP.md) and will be introduced
-with the database and API phases.
+The database layer has an automated suite (Phase 2):
+
+```bash
+pnpm --filter @hw/database test
+```
+
+It applies every SQL migration to PGlite (real PostgreSQL compiled to WASM) with a minimal Supabase
+bootstrap (`auth.users`, `auth.uid()`, `anon` / `authenticated` / `service_role` roles) and asserts
+tenant isolation, RLS behavior, role authorization, onboarding RPC and constraint integrity.
+pgvector and the storage migration are simulated only where PGlite lacks the extensions.
+
+The broader strategy (API integration, RAG, widget and end-to-end tests) is tracked in
+[`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Deployment
 

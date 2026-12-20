@@ -1,7 +1,8 @@
 # API Design
 
-Status: conventions defined; only `GET /api/health` is implemented (Phase 1). The versioned API
-surface is built in Phase 3 and later.
+Status: conventions defined; `GET /api/health` is implemented (Phase 1) and the authentication
+flows exist as server-rendered pages + Server Actions (Phase 2). The versioned REST API surface is
+built in Phase 3.
 
 ## 1. Conventions
 

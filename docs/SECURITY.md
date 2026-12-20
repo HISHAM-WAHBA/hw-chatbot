@@ -1,7 +1,7 @@
 # Security Model
 
-Status: Phase 1 baseline. Controls marked "(planned)" are delivered in later phases and tracked in
-[ROADMAP.md](ROADMAP.md).
+Status: Phase 2 - multi-tenant schema, RLS policies and authentication flows are implemented.
+Controls marked "(planned)" are delivered in later phases and tracked in [ROADMAP.md](ROADMAP.md).
 
 Security is a core product requirement. This document describes assets, threats and the controls
 that protect them.
@@ -149,3 +149,24 @@ redacted.
 - Rate-limit backend choice (in-memory is insufficient on serverless; likely Redis/Upstash or
   provider-native limits).
 - Encryption strategy for any stored third-party credentials.
+
+## 17. Phase 2 verification evidence
+
+- Nine versioned migrations define the schema, tenant-scoped composite foreign keys, RLS helper
+  functions (pinned empty `search_path`), policies, onboarding RPC and protection triggers.
+- RLS is enabled on all 15 public tables; a test asserts none is missing it.
+- 12 automated tests run the real migrations against PostgreSQL (PGlite) with Supabase auth shims:
+  - organization visibility is membership-scoped;
+  - nine tenant-owned tables leak no rows across organizations;
+  - cross-tenant insert/update/delete attempts are denied;
+  - `anon` has no tenant access and `service_role` bypasses RLS as expected;
+  - members can read but not manage; admins manage; admins cannot mint owners;
+  - platform admins read across tenants but cannot modify membership;
+  - profiles are visible only to self and teammates;
+  - onboarding RPC creates the organization, owner membership and default subscription;
+  - the last owner cannot be removed;
+  - composite FKs reject cross-tenant parents; widget IDs and payload checks are enforced;
+  - knowledge documents/chunks are read-only to dashboard users.
+- Protected routes fail closed: `/dashboard` returns `307` to `/login` without a session.
+- Auth forms validate with shared Zod schemas; password reset responses never reveal whether an
+  account exists.

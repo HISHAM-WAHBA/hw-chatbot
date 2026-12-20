@@ -98,6 +98,7 @@ pnpm typecheck            # tsc --noEmit across all packages
 pnpm lint                 # ESLint across the workspace
 pnpm format               # Prettier write
 pnpm format:check         # Prettier check
+pnpm --filter @hw/database test   # database/RLS test suite
 ```
 
 ## Phase status

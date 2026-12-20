@@ -20,18 +20,24 @@ Legend: `[x]` done and verified, `[ ]` pending.
 
 ## Phase 2 - Database schema, migrations, authentication and tenant security
 
+- [x] SQL migrations: profiles, organizations, organization_members, platform_admins
+- [x] SQL migrations: websites, chatbots, knowledge_sources/documents/chunks (pgvector column)
+- [x] SQL migrations: conversations, messages, usage_logs, plans, subscriptions, api_keys
+- [x] RLS helper functions and policies for every exposed table
+- [x] Seed data (subscription plans; no fake customers or admins)
+- [x] Supabase clients (browser, server cookie adapter, service-role) in `packages/database`
+- [x] Auth flows implemented: register, login, logout, session refresh, password recovery, reset
+- [x] Secure onboarding: organization RPC + first website + first chatbot
+- [x] Protected dashboard routes (verified: `/dashboard` redirects to `/login` without a session)
+- [x] RLS + cross-tenant isolation tests (PGlite harness, 12 tests passing)
 - [ ] Local Supabase project and CLI configuration
-- [ ] Migrations: profiles, organizations, organization_members
-- [ ] Migrations: websites, chatbots, knowledge_sources/documents/chunks (pgvector)
-- [ ] Migrations: conversations, messages, usage_logs, plans, subscriptions
-- [ ] RLS helper functions and policies for every exposed table
-- [ ] Seed data (plans, demo organizations)
-- [ ] Database types generated into `packages/database/types`
-- [ ] Supabase clients (browser, server, service-role) in `packages/database`
-- [ ] Auth flows: register, login, logout, session, password recovery, onboarding
-- [ ] Protected dashboard routes and organization membership checks
-- [ ] RLS + cross-tenant isolation tests
-- Gate: Supabase project credentials (local stack needs no cloud account)
+- [ ] Runtime verification of auth flows against a running Supabase instance
+- [ ] Database types generated into `packages/database/types` (requires a live database)
+- Gate: Supabase CLI + Docker (local stack) or a Supabase project URL/keys
+
+Verification note: the schema was applied to PGlite with Supabase auth shims. Only the pgvector
+column type/index and the storage bucket policies are simulated; all relational, trigger and RLS
+behavior is exercised by real PostgreSQL. See [DECISIONS.md](DECISIONS.md).
 
 ## Phase 3 - Backend architecture and core APIs
 

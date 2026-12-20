@@ -165,3 +165,83 @@ within their majors. Lockfile committed.
 **Consequences:** Upgrades are deliberate, tested changes. ESLint 9 is on a deprecated line but is
 the version supported by the current plugin ecosystem; a future ADR will cover the ESLint 10
 migration.
+
+---
+
+## ADR-012 - Public widget identifier is per chatbot, not per website
+
+**Status:** Accepted (Phase 2)
+
+**Context:** The product brief mentions generating widget identifiers under website management, but
+a website may host several chatbots and the embed snippet must identify one assistant.
+
+**Decision:** `chatbots.public_widget_id` is the public identifier used by the embed script. The
+website owns the domain and allowed origins; the chatbot owns the widget identity. Website detail
+pages list each chatbot's installation snippet.
+
+**Consequences:** Origin validation resolves chatbot -> website -> registered domains. Rotating a
+widget ID affects one chatbot only. The ID remains an identifier, never an authentication secret.
+
+---
+
+## ADR-013 - Composite foreign keys enforce same-tenant relationships
+
+**Status:** Accepted (Phase 2)
+
+**Context:** Application bugs could otherwise attach a chatbot, source or conversation to a parent
+owned by another organization, silently breaking tenant isolation.
+
+**Decision:** Tenant-owned parents expose `unique (id, organization_id)`, and children reference
+that pair (e.g. `chatbots (website_id, organization_id) -> websites (id, organization_id)`). The
+database rejects cross-tenant links regardless of application code.
+
+**Consequences:** A few extra unique indexes and slightly more verbose DDL, in exchange for
+structural tenant integrity. Verified by a dedicated constraint test.
+
+---
+
+## ADR-014 - PGlite harness for RLS and schema tests
+
+**Status:** Accepted (Phase 2)
+
+**Context:** Row Level Security must be tested against a real database, but no Docker daemon or
+Supabase CLI is available in the current environment.
+
+**Decision:** Apply every SQL migration to PGlite (PostgreSQL in WASM) with a minimal Supabase
+bootstrap: `auth.users`, `auth.uid()`, and `anon`/`authenticated`/`service_role` roles. Only
+pgvector (column type replaced with `real[]`, HNSW index skipped) and the storage schema are
+simulated. Tests switch roles and JWT claims exactly like Supabase does.
+
+**Consequences:** Fast, offline, CI-friendly verification of constraints, triggers and RLS policies.
+It is not a full Supabase substitute: auth flows and pgvector search must still be verified against a
+real Supabase instance when one is available.
+
+---
+
+## ADR-015 - Authentication with Supabase SSR cookies and Server Actions
+
+**Status:** Accepted (Phase 2)
+
+**Context:** The app needs server-rendered protected pages and secure form handling without
+exposing tokens to client code.
+
+**Decision:** Use `@supabase/ssr` cookie sessions, Next.js Server Actions for auth mutations,
+`proxy.ts` for session refresh and coarse redirects, and a protected layout that re-checks the user
+server-side. Forms validate with shared Zod schemas.
+
+**Consequences:** No secrets in the browser beyond the anon key; progressive enhancement; all
+authorization is re-verified on the server. Runtime verification awaits a Supabase instance.
+
+---
+
+## ADR-016 - Platform administrators live in a dedicated table
+
+**Status:** Accepted (Phase 2)
+
+**Context:** Administrator rights must never be grantable from user-editable registration data.
+
+**Decision:** `platform_admins` is a separate table referencing `profiles`, writable only with the
+service role. It is exposed read-only through RLS (self or existing admin).
+
+**Consequences:** A compromised profile update cannot escalate to platform admin. Granting the role
+is an explicit operator action documented in `supabase/seed.sql`.
