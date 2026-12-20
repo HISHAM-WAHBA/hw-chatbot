@@ -1,0 +1,3 @@
+-- HW Chatbot database seed.
+-- Populated in Phase 2 (subscription plans and local development fixtures).
+-- Never place real credentials or production customer data here.

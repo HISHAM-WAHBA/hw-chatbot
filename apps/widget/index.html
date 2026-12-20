@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HW Chatbot - Widget dev preview</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(50% 40% at 50% 0%, rgba(109, 94, 252, 0.18), transparent 70%), #07070b;
+        color: #f5f5fa;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+      }
+      main {
+        max-width: 520px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        padding: 28px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0;
+        color: #9b9bad;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      code {
+        color: #c9c9dd;
+        font-size: 12.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>HW Chatbot widget - dev preview</h1>
+      <p>
+        This page mounts the widget through <code>mountWidget()</code> using a demo transport. The
+        production transport, streaming and session persistence land in Phase 6.
+      </p>
+    </main>
+
+    <script type="module">
+      import { mountWidget } from "/src/embed/index.ts";
+
+      const demoTransport = {
+        async send(message) {
+          await new Promise((resolve) => setTimeout(resolve, 700));
+          return `Demo transport reply to: "${message}". Connect the public chat API in Phase 6 for real answers.`;
+        },
+      };
+
+      mountWidget({ widgetId: "demo-widget", locale: "en" }, { transport: demoTransport });
+    </script>
+  </body>
+</html>

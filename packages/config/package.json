@@ -1,0 +1,14 @@
+{
+  "name": "@hw/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared tooling configuration for the HW Chatbot monorepo",
+  "files": [
+    "tsconfig"
+  ],
+  "exports": {
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./tsconfig/nextjs.json": "./tsconfig/nextjs.json",
+    "./tsconfig/react-lib.json": "./tsconfig/react-lib.json"
+  }
+}

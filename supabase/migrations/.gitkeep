@@ -1,0 +1,3 @@
+# SQL migrations are added in Phase 2 with the Supabase CLI:
+#   supabase migration new <name>
+# Every schema change must be committed here.
