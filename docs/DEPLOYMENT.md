@@ -31,12 +31,12 @@ prompt may appear on first push.
 
 ## 3. Environment variables (Vercel -> Project -> Settings -> Environment Variables)
 
-| Name                             | Environments       | Value                        |
-| -------------------------------- | ------------------ | ---------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`        | Production, Preview | `https://<project-ref>.supabase.co` |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY`   | Production, Preview | publishable key              |
-| `NEXT_PUBLIC_APP_URL`             | Production         | `https://<your-vercel-domain>` |
-| `SUPABASE_SERVICE_ROLE_KEY`       | Production only    | secret key - add only when a server feature needs it |
+| Name                            | Environments        | Value                                                |
+| ------------------------------- | ------------------- | ---------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Production, Preview | `https://<project-ref>.supabase.co`                  |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Production, Preview | publishable key                                      |
+| `NEXT_PUBLIC_APP_URL`           | Production          | `https://<your-vercel-domain>`                       |
+| `SUPABASE_SERVICE_ROLE_KEY`     | Production only     | secret key - add only when a server feature needs it |
 
 `NEXT_PUBLIC_*` values are embedded in the browser bundle at build time: they are never secrets.
 The service-role key must never be exposed to the client.

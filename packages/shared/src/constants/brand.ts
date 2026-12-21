@@ -1,6 +1,6 @@
 /**
  * Platform-wide identity and branding constants.
- * Keep brand values in one place so web, widget and future emails stay consistent.
+ * Palette derived from the owner's personal brand (hishamwahba.zya.me design system).
  */
 export const BRAND = {
   name: "HW Chatbot",
@@ -9,10 +9,14 @@ export const BRAND = {
   domain: "hwchatbot.com",
   supportEmail: "support@hwchatbot.com",
   colors: {
-    primary: "#6d5efc",
+    primary: "#007bff",
+    secondary: "#4361ee",
+    accent: "#4cc9f0",
     primaryForeground: "#ffffff",
-    accent: "#22d3ee",
-    surface: "#0b0b12",
+    surface: "#060a12",
+    surfaceElevated: "#0b0f14",
+    text: "#f5f7fa",
+    textMuted: "#94a3b8",
   },
 } as const;
 

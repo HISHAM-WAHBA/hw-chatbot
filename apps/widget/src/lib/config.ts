@@ -63,7 +63,7 @@ export function resolveWidgetOptions(options: WidgetOptions): ResolvedWidgetOpti
     title: options.title ?? copy.title,
     welcomeMessage: options.welcomeMessage ?? copy.welcome,
     placeholder: options.placeholder ?? copy.placeholder,
-    primaryColor: options.primaryColor ?? "#6d5efc",
+    primaryColor: options.primaryColor ?? "#007bff",
     locale,
     position: options.position ?? "bottom-right",
     suggestedQuestions: options.suggestedQuestions ?? copy.suggested,

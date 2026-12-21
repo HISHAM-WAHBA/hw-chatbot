@@ -10,7 +10,7 @@ export function ChatPreview() {
       <div className="absolute -inset-8 rounded-[2rem] bg-brand/15 blur-3xl" />
       <div className="relative overflow-hidden rounded-2xl border border-line bg-surface/90 shadow-2xl shadow-black/60 backdrop-blur">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
-          <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-brand to-accent text-white">
+          <span className="grid size-9 place-items-center rounded-full bg-linear-to-br from-brand to-accent text-white">
             <Bot className="size-4" />
           </span>
           <div className="min-w-0">
