@@ -245,3 +245,21 @@ service role. It is exposed read-only through RLS (self or existing admin).
 
 **Consequences:** A compromised profile update cannot escalate to platform admin. Granting the role
 is an explicit operator action documented in `supabase/seed.sql`.
+
+---
+
+## ADR-017 - Free-first infrastructure and AI while bootstrapping
+
+**Status:** Accepted (owner preference, Phase 2.5)
+
+**Context:** The owner is bootstrapping with limited income and wants no paid subscriptions yet.
+
+**Decision:** Prefer free tiers for every layer and revisit when revenue starts:
+free hosting (Vercel Hobby / static CDN), Supabase Free, GitHub Free, and free LLM/embedding
+providers (or a local embedding model) reached through the existing provider abstraction.
+The OpenAI SDK stays the client interface where required, with `baseURL` configurable to any
+OpenAI-compatible free endpoint. No paid service is added without explicit approval.
+
+**Consequences:** Rate limits, quotas and occasional quality/latency trade-offs. Free
+Supabase projects pause after inactivity and free LLM tiers throttle, so retries and graceful
+degradation matter. Paid OpenAI can be enabled later by changing environment variables only.

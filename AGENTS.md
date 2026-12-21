@@ -11,6 +11,20 @@ A platform administrator area manages all tenants.
 
 Treat every change as if it will serve paying customers. This is not a demo.
 
+## Cost constraints (owner preference)
+
+The owner's income is limited for now: **prefer free solutions for everything** until they
+explicitly decide to start paying for subscriptions.
+
+- Always propose the free option first, and list paid alternatives only with their cost clearly
+  stated.
+- Use free tiers: Supabase Free, Vercel Hobby, GitHub Free, free LLM/embedding tiers or local
+  models through the provider abstraction.
+- Never add a paid dependency, paid API call or paid plan without explicit owner approval.
+- Keep the OpenAI SDK as the client interface where required, but allow pointing `baseURL` at an
+  OpenAI-compatible free provider through environment variables.
+- Document each free choice and its limits (rate limits, quotas, sleep/pause behavior).
+
 ## Non-negotiable rules
 
 1. **Security before convenience.** Never disable a security check to make development easier.
